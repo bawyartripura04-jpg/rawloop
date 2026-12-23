@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RawLoop | Agricultural Marketplace</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- LOGIN PAGE -->
+  <section id="loginPage" class="auth-page">
+    <div class="auth-card">
+      <div class="brand">
+        <div class="brand-icon">↻</div>
+        <h1>RawLoop</h1>
+        <p>CONNECT • TRADE • DELIVER</p>
+      </div>
+
+      <h2>Welcome to RawLoop</h2>
+      <p class="muted">Your agricultural marketplace.</p>
+
+      <form id="loginForm">
+        <label>Email or mobile number</label>
+        <input type="text" placeholder="Enter your email or mobile" required>
+
+        <label>Password</label>
+        <input type="password" placeholder="Enter password" required>
+
+        <button type="submit" class="primary-btn">Login</button>
+      </form>
+
+      <p class="switch-text">
+        New to RawLoop?
+        <a href="#" id="showRegister">Create an account</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- REGISTRATION PAGE -->
+  <section id="registerPage" class="auth-page hidden">
+    <div class="auth-card">
+      <div class="brand">
+        <div class="brand-icon">↻</div>
+        <h1>RawLoop</h1>
+        <p>JOIN OUR NETWORK</p>
+      </div>
+
+      <h2>Create Account</h2>
+
+      <form id="registerForm">
+        <label>Full Name</label>
+        <input type="text" placeholder="Your name" required>
+
+        <label>Email or Mobile</label>
+        <input type="text" placeholder="Contact details" required>
+
+        <label>Password</label>
+        <input type="password" placeholder="Create password" required>
+
+        <label>Choose Account Type</label>
+        <select required>
+          <option value="">Select account type</option>
+          <option>Seller</option>
+          <option>Buyer</option>
+          <option>Transport Partner</option>
+        </select>
+
+        <button type="submit" class="primary-btn">Register</button>
+      </form>
+
+      <p class="switch-text">
+        Already registered?
+        <a href="#" id="showLogin">Login</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- MARKETPLACE -->
+  <main id="marketplace" class="hidden">
+
+    <header>
+      <div class="nav-brand">
+        <span>↻</span> RawLoop
+      </div>
+
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#categories">Marketplace</a>
+        <a href="#transport">Transport</a>
+      </nav>
+
+      <button class="logout-btn" id="logoutBtn">Logout</button>
+    </header>
+
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="eyebrow">YOUR AGRICULTURAL MARKETPLACE</span>
+        <h2>Connecting Agriculture.<br>
+          <span>Creating Value.</span>
+        </h2>
+
+        <p>
+          From fresh fruits and vegetables to valuable
+          agricultural byproducts, discover everything
+          in one marketplace.
+        </p>
+
+        <a href="#categories" class="hero-btn">Explore Marketplace →</a>
+      </div>
+    </section>
+
+    <!-- SEARCH -->
+    <section class="search-section">
+      <input type="search" id="searchInput"
+        placeholder="Search bananas, pineapple, vegetables...">
+      <button id="searchBtn">Search</button>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="section" id="categories">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">EXPLORE RAWLOOP</span>
+          <h2>Our Marketplace</h2>
+          <p>Everything agriculture, all in one place.</p>
+        </div>
+      </div>
+
+      <div class="category-grid">
+
+        <article class="category-card" data-category="fresh">
+          <div class="category-image fruits"></div>
+          <div class="category-info">
+            <span>01 / FRESH PRODUCE</span>
+            <h3>Fruits & Vegetables</h3>
+            <p>Bananas, pineapple, papaya, vegetables and more.</p>
+            <button class="explore-btn" data-filter="fresh">
+              Explore Products →
+            </button>
+          </div>
+        </article>
+
+        <article class="category-card" data-category="waste">
+          <div class="category-image waste"></div>
+          <div class="category-info">
+            <span>02 / AGRICULTURAL RESOURCES</span>
+            <h3>Waste & Byproducts</h3>
+            <p>Pineapple leaves, banana stems, coconut husks and more.</p>
+            <button class="explore-btn" data-filter="waste">
+              Explore Materials →
+            </button>
+          </div>
+        </article>
+
+        <article class="category-card" data-category="processed">
+          <div class="category-image processed"></div>
+          <div class="category-info">
+            <span>03 / VALUE ADDED</span>
+            <h3>Processed Products</h3>
+            <p>Dried fruits, spices and agricultural products.</p>
+            <button class="explore-btn" data-filter="processed">
+              Explore Products →
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="section products-section" id="products">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">DISCOVER WHAT'S AVAILABLE</span>
+          <h2>Featured Listings</h2>
+        </div>
+
+        <button id="allProducts" class="outline-btn">
+          View All
+        </button>
+      </div>
+
+      <div class="filter-buttons">
+        <button class="filter active" data-filter="all">All</button>
+        <button class="filter" data-filter="fresh">Fresh Produce</button>
+        <button class="filter" data-filter="waste">Byproducts</button>
+        <button class="filter" data-filter="processed">Processed</button>
+      </div>
+
+      <div class="product-grid" id="productGrid">
+
+        <article class="product-card" data-category="fresh">
+          <img src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=600" alt="Bananas">
+          <div class="product-info">
+            <span class="tag">Fresh Produce</span>
+            <h3>Fresh Bananas</h3>
+            <p>Available from local suppliers</p>
+            <button class="contact-btn">View Details</button>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="fresh">
+          <img src="https://images.unsplash.com/photo-1550258987-190a2d41a8ba?w=600" alt="Pineapple">
+          <div class="product-info">
+            <span class="tag">Fresh Produce</span>
+            <h3>Fresh Pineapple</h3>
+            <p>Farm-fresh agricultural produce</p>
+            <button class="contact-btn">View Details</button>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="waste">
+          <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=600" alt="Agricultural materials">
+          <div class="product-info">
+            <span class="tag">Byproduct</span>
+            <h3>Banana Stems</h3>
+            <p>Natural agricultural raw material</p>
+            <button class="contact-btn">View Details</button>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="processed">
+          <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600" alt="Processed goods">
+          <div class="product-info">
+            <span class="tag">Processed</span>
+            <h3>Farm Products</h3>
+            <p>Value-added agricultural goods</p>
+            <button class="contact-btn">View Details</button>
+          </div>
+        </article>
+
+      </div>
+      <p id="noResults" class="muted hidden">No matching products found.</p>
+    </section>
+
+    <!-- TRANSPORT -->
+    <section class="transport-section" id="transport">
+      <div>
+        <span class="eyebrow">RAWLOOP TRANSPORT NETWORK</span>
+        <h2>Have a vehicle?<br>Earn with RawLoop.</h2>
+        <p>
+          Register your pickup, truck, tractor or goods vehicle.
+          Connect with people who need agricultural transportation.
+        </p>
+        <button class="primary-btn" id="transportBtn">
+          Become a Transport Partner →
+        </button>
+      </div>
+      <div class="transport-visual">🚚</div>
+    </section>
+
+    <!-- SELLER CTA -->
+    <section class="seller-cta">
+      <h2>Have something to sell?</h2>
+      <p>Connect your agricultural products with potential buyers.</p>
+      <button class="primary-btn" id="sellerBtn">Start Selling</button>
+    </section>
+
+    <footer>
+      <h2>RawLoop</h2>
+      <p>Connect. Trade. Deliver.</p>
+      <p>Building a connected agricultural marketplace.</p>
+      <small>© 2026 RawLoop. All rights reserved.</small>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
