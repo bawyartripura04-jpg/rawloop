@@ -1,152 +1,215 @@
 
-const loginPage = document.getElementById("loginPage");
-const registerPage = document.getElementById("registerPage");
-const marketplace = document.getElementById("marketplace");
+// ==========================================
+// RAWLOOP - MAIN JAVASCRIPT
+// ==========================================
 
-// PAGE NAVIGATION
+document.addEventListener("DOMContentLoaded", () => {
 
-document.getElementById("showRegister").onclick = (e) => {
-  e.preventDefault();
-  loginPage.classList.add("hidden");
-  registerPage.classList.remove("hidden");
-};
+  // PAGE ELEMENTS
+  const loginPage = document.getElementById("loginPage");
+  const registerPage = document.getElementById("registerPage");
+  const marketplace = document.getElementById("marketplace");
 
-document.getElementById("showLogin").onclick = (e) => {
-  e.preventDefault();
-  registerPage.classList.add("hidden");
-  loginPage.classList.remove("hidden");
-};
+  // SAFE PAGE NAVIGATION
+  function showPage(page) {
+    [loginPage, registerPage, marketplace].forEach(section => {
+      if (section) section.classList.add("hidden");
+    });
 
-// DEMO LOGIN
+    if (page) page.classList.remove("hidden");
 
-document.getElementById("loginForm").onsubmit = (e) => {
-  e.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 
-  loginPage.classList.add("hidden");
-  marketplace.classList.remove("hidden");
-  window.scrollTo(0, 0);
-};
-
-// DEMO REGISTRATION
-
-document.getElementById("registerForm").onsubmit = (e) => {
-  e.preventDefault();
-
-  alert("Registration demo completed! Connect a backend to create your account.");
-
-  registerPage.classList.add("hidden");
-  loginPage.classList.remove("hidden");
-};
-
-// LOGOUT
-
-document.getElementById("logoutBtn").onclick = () => {
-  marketplace.classList.add("hidden");
-  loginPage.classList.remove("hidden");
-  window.scrollTo(0, 0);
-};
-
-// PRODUCT FILTER
-
-const filters = document.querySelectorAll(".filter");
-const products = document.querySelectorAll(".product-card");
-const noResults = document.getElementById("noResults");
-
-function filterProducts(category) {
-  let count = 0;
-
-  products.forEach(product => {
-    const matches =
-      category === "all" ||
-      product.dataset.category === category;
-
-    product.classList.toggle("hidden", !matches);
-
-    if (matches) count++;
+  // REGISTER PAGE
+  document.getElementById("showRegister")?.addEventListener("click", e => {
+    e.preventDefault();
+    showPage(registerPage);
   });
 
-  noResults.classList.toggle("hidden", count !== 0);
+  // LOGIN PAGE
+  document.getElementById("showLogin")?.addEventListener("click", e => {
+    e.preventDefault();
+    showPage(loginPage);
+  });
+
+  // LOGIN FORM (DEMO ONLY)
+  document.getElementById("loginForm")?.addEventListener("submit", e => {
+    e.preventDefault();
+
+    const phone = document.getElementById("loginPhone")?.value.trim();
+    const code = document.getElementById("loginCode")?.value.trim();
+
+    if (!phone || !code) {
+      alert("Please enter your phone number and verification code.");
+      return;
+    }
+
+    showPage(marketplace);
+  });
+
+  // REGISTRATION FORM (DEMO ONLY)
+  document.getElementById("registerForm")?.addEventListener("submit", e => {
+    e.preventDefault();
+
+    alert(
+      "Welcome to RawLoop!\n\n" +
+      "Your registration form has been submitted.\n" +
+      "Account creation requires backend integration."
+    );
+
+    showPage(loginPage);
+  });
+
+  // LOGOUT
+  document.getElementById("logoutBtn")?.addEventListener("click", () => {
+    showPage(loginPage);
+  });
+
+  // ==========================================
+  // PRODUCT FILTER SYSTEM
+  // ==========================================
+
+  const filters = document.querySelectorAll(".filter");
+  const products = document.querySelectorAll(".product-card");
+  const noResults = document.getElementById("noResults");
+
+  function filterProducts(category) {
+    let count = 0;
+
+    products.forEach(product => {
+      const matches =
+        category === "all" ||
+        product.dataset.category === category;
+
+      product.classList.toggle("hidden", !matches);
+
+      if (matches) count++;
+    });
+
+    noResults?.classList.toggle("hidden", count > 0);
+
+    filters.forEach(button => {
+      button.classList.toggle(
+        "active",
+        button.dataset.filter === category
+      );
+    });
+
+    document.getElementById("products")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }
 
   filters.forEach(button => {
-    button.classList.toggle(
-      "active",
-      button.dataset.filter === category
+    button.addEventListener("click", () => {
+      filterProducts(button.dataset.filter);
+    });
+  });
+
+  // EXPLORE BUTTONS
+  document.querySelectorAll(".explore-btn").forEach(button => {
+    button.addEventListener("click", () => {
+      filterProducts(button.dataset.filter || "all");
+    });
+  });
+
+  // SHOW ALL PRODUCTS
+  document.getElementById("allProducts")?.addEventListener("click", () => {
+    filterProducts("all");
+  });
+
+  // ==========================================
+  // PRODUCT SEARCH
+  // ==========================================
+
+  const searchInput = document.getElementById("searchInput");
+
+  function searchProducts() {
+    const query = searchInput?.value.trim().toLowerCase() || "";
+    let count = 0;
+
+    products.forEach(product => {
+      const matches = product.innerText.toLowerCase().includes(query);
+
+      product.classList.toggle("hidden", !matches);
+
+      if (matches) count++;
+    });
+
+    noResults?.classList.toggle("hidden", count > 0);
+
+    // Reset filter button highlighting
+    filters.forEach(button => {
+      button.classList.remove("active");
+    });
+
+    document.getElementById("products")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }
+
+  document.getElementById("searchBtn")?.addEventListener(
+    "click",
+    searchProducts
+  );
+
+  searchInput?.addEventListener("keydown", e => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      searchProducts();
+    }
+  });
+
+  // ==========================================
+  // TRANSPORT PARTNER
+  // ==========================================
+
+  document.getElementById("transportBtn")?.addEventListener("click", () => {
+    alert(
+      "RAWLOOP TRANSPORT PARTNER\n\n" +
+      "Transport partner registration is coming soon!"
     );
   });
 
-  document.getElementById("products").scrollIntoView({
-    behavior: "smooth"
-  });
-}
+  // ==========================================
+  // SELLER REGISTRATION
+  // ==========================================
 
-filters.forEach(button => {
-  button.addEventListener("click", () => {
-    filterProducts(button.dataset.filter);
-  });
-});
-
-document.querySelectorAll(".explore-btn").forEach(button => {
-  button.addEventListener("click", () => {
-    filterProducts(button.dataset.filter);
-  });
-});
-
-document.getElementById("allProducts").onclick = () => {
-  filterProducts("all");
-};
-
-// SEARCH
-
-function searchProducts() {
-  const query = document
-    .getElementById("searchInput")
-    .value.trim()
-    .toLowerCase();
-
-  let count = 0;
-
-  products.forEach(product => {
-    const matches = product.innerText.toLowerCase().includes(query);
-
-    product.classList.toggle("hidden", !matches);
-
-    if (matches) count++;
+  document.getElementById("sellerBtn")?.addEventListener("click", () => {
+    showPage(registerPage);
   });
 
-  noResults.classList.toggle("hidden", count !== 0);
+  // ==========================================
+  // PRODUCT DETAILS
+  // ==========================================
 
-  document.getElementById("products").scrollIntoView({
-    behavior: "smooth"
+  document.querySelectorAll(".contact-btn").forEach(button => {
+    button.addEventListener("click", () => {
+
+      const card = button.closest(".product-card");
+
+      if (!card) return;
+
+      const name = card.querySelector("h3")?.innerText || "Product";
+      const category = card.dataset.category || "Not specified";
+
+      alert(
+        "RAWLOOP PRODUCT DETAILS\n\n" +
+        "Product: " + name + "\n" +
+        "Category: " + category + "\n\n" +
+        "Product enquiry functionality will be connected soon."
+      );
+
+    });
   });
-}
 
-document.getElementById("searchBtn").onclick = searchProducts;
+  // ==========================================
+  // INITIALIZE
+  // ==========================================
 
-document.getElementById("searchInput").addEventListener(
-  "keydown",
-  e => {
-    if (e.key === "Enter") searchProducts();
-  }
-);
+  showPage(loginPage);
 
-// TRANSPORT AND SELLER BUTTONS
-
-document.getElementById("transportBtn").onclick = () => {
-  alert("Transport Partner registration will be available here.");
-};
-
-document.getElementById("sellerBtn").onclick = () => {
-  alert("Seller registration will be available here.");
-};
-
-// PRODUCT DETAILS DEMO
-
-document.querySelectorAll(".contact-btn").forEach(button => {
-  button.onclick = () => {
-    const name = button.closest(".product-card")
-      .querySelector("h3").innerText;
-
-    alert("You selected: " + name +
-      "\nConnect this button to the product details page.");
-  };
 });
