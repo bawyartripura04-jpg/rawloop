@@ -1,152 +1,169 @@
 
-const loginPage = document.getElementById("loginPage");
-const registerPage = document.getElementById("registerPage");
-const marketplace = document.getElementById("marketplace");
+const products = [
+    {
+        name: "Fresh Pineapple",
+        category: "fresh",
+        price: "₹40 / kg",
+        location: "Tripura",
+        image: "https://images.unsplash.com/photo-1550258987-190a2d41a8ba?w=600"
+    },
+    {
+        name: "Fresh Banana",
+        category: "fresh",
+        price: "₹30 / dozen",
+        location: "Tripura",
+        image: "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=600"
+    },
+    {
+        name: "Fresh Vegetables",
+        category: "fresh",
+        price: "₹35 / kg",
+        location: "Tripura",
+        image: "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600"
+    },
+    {
+        name: "Rice Husk",
+        category: "waste",
+        price: "₹8 / kg",
+        location: "Tripura",
+        image: "https://images.unsplash.com/photo-1536630596251-b8a0c2e7b9e5?w=600"
+    },
+    {
+        name: "Coconut Shell",
+        category: "waste",
+        price: "₹12 / kg",
+        location: "Tripura",
+        image: "https://images.unsplash.com/photo-1550828520-4cb496926fc9?w=600"
+    },
+    {
+        name: "Agricultural Biomass",
+        category: "waste",
+        price: "₹5 / kg",
+        location: "Tripura",
+        image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600"
+    }
+];
 
-// PAGE NAVIGATION
+let currentCategory = "all";
 
-document.getElementById("showRegister").onclick = (e) => {
-  e.preventDefault();
-  loginPage.classList.add("hidden");
-  registerPage.classList.remove("hidden");
-};
+function renderProducts() {
+    const search = document.getElementById("search").value.toLowerCase();
 
-document.getElementById("showLogin").onclick = (e) => {
-  e.preventDefault();
-  registerPage.classList.add("hidden");
-  loginPage.classList.remove("hidden");
-};
-
-// DEMO LOGIN
-
-document.getElementById("loginForm").onsubmit = (e) => {
-  e.preventDefault();
-
-  loginPage.classList.add("hidden");
-  marketplace.classList.remove("hidden");
-  window.scrollTo(0, 0);
-};
-
-// DEMO REGISTRATION
-
-document.getElementById("registerForm").onsubmit = (e) => {
-  e.preventDefault();
-
-  alert("Registration demo completed! Connect a backend to create your account.");
-
-  registerPage.classList.add("hidden");
-  loginPage.classList.remove("hidden");
-};
-
-// LOGOUT
-
-document.getElementById("logoutBtn").onclick = () => {
-  marketplace.classList.add("hidden");
-  loginPage.classList.remove("hidden");
-  window.scrollTo(0, 0);
-};
-
-// PRODUCT FILTER
-
-const filters = document.querySelectorAll(".filter");
-const products = document.querySelectorAll(".product-card");
-const noResults = document.getElementById("noResults");
-
-function filterProducts(category) {
-  let count = 0;
-
-  products.forEach(product => {
-    const matches =
-      category === "all" ||
-      product.dataset.category === category;
-
-    product.classList.toggle("hidden", !matches);
-
-    if (matches) count++;
-  });
-
-  noResults.classList.toggle("hidden", count !== 0);
-
-  filters.forEach(button => {
-    button.classList.toggle(
-      "active",
-      button.dataset.filter === category
+    const filtered = products.filter(product =>
+        (currentCategory === "all" || product.category === currentCategory) &&
+        product.name.toLowerCase().includes(search)
     );
-  });
 
-  document.getElementById("products").scrollIntoView({
-    behavior: "smooth"
-  });
+    const grid = document.getElementById("product-grid");
+
+    grid.innerHTML = "";
+
+    if (filtered.length === 0) {
+        grid.innerHTML = "<p>No products found.</p>";
+        return;
+    }
+
+    filtered.forEach(product => {
+        grid.innerHTML += `
+            <div class="product-card">
+                <img src="${product.image}" alt="${product.name}">
+                <div class="product-info">
+                    <small>${product.category.toUpperCase()}</small>
+                    <h3>${product.name}</h3>
+                    <p>Location: ${product.location}</p>
+                    <h3>${product.price}</h3>
+                    <button onclick="enquire('${product.name}')">
+                        Contact Seller
+                    </button>
+                </div>
+            </div>
+        `;
+    });
 }
 
-filters.forEach(button => {
-  button.addEventListener("click", () => {
-    filterProducts(button.dataset.filter);
-  });
-});
+function showProducts(category) {
+    currentCategory = category;
 
-document.querySelectorAll(".explore-btn").forEach(button => {
-  button.addEventListener("click", () => {
-    filterProducts(button.dataset.filter);
-  });
-});
+    document.getElementById("product-title").textContent =
+        category === "fresh" ? "Fresh Products" : "Waste Materials";
 
-document.getElementById("allProducts").onclick = () => {
-  filterProducts("all");
-};
+    renderProducts();
 
-// SEARCH
-
-function searchProducts() {
-  const query = document
-    .getElementById("searchInput")
-    .value.trim()
-    .toLowerCase();
-
-  let count = 0;
-
-  products.forEach(product => {
-    const matches = product.innerText.toLowerCase().includes(query);
-
-    product.classList.toggle("hidden", !matches);
-
-    if (matches) count++;
-  });
-
-  noResults.classList.toggle("hidden", count !== 0);
-
-  document.getElementById("products").scrollIntoView({
-    behavior: "smooth"
-  });
+    document.getElementById("products").scrollIntoView({
+        behavior: "smooth"
+    });
 }
 
-document.getElementById("searchBtn").onclick = searchProducts;
+function openLogin() {
+    document.getElementById("login-modal").style.display = "flex";
+}
 
-document.getElementById("searchInput").addEventListener(
-  "keydown",
-  e => {
-    if (e.key === "Enter") searchProducts();
-  }
-);
+function openSeller() {
+    document.getElementById("seller-modal").style.display = "flex";
+}
 
-// TRANSPORT AND SELLER BUTTONS
+function closeModal() {
+    document.querySelectorAll(".modal").forEach(modal => {
+        modal.style.display = "none";
+    });
+}
 
-document.getElementById("transportBtn").onclick = () => {
-  alert("Transport Partner registration will be available here.");
-};
+function sendOTP() {
+    const phone = document.getElementById("phone").value.trim();
 
-document.getElementById("sellerBtn").onclick = () => {
-  alert("Seller registration will be available here.");
-};
+    if (!/^[6-9]\d{9}$/.test(phone)) {
+        document.getElementById("login-message").textContent =
+            "Enter a valid 10-digit Indian mobile number.";
+        return;
+    }
 
-// PRODUCT DETAILS DEMO
+    document.getElementById("otp-section").hidden = false;
 
-document.querySelectorAll(".contact-btn").forEach(button => {
-  button.onclick = () => {
-    const name = button.closest(".product-card")
-      .querySelector("h3").innerText;
+    document.getElementById("login-message").textContent =
+        "Demo mode: Connect Supabase to send a real OTP.";
+}
 
-    alert("You selected: " + name +
-      "\nConnect this button to the product details page.");
-  };
-});
+function verifyOTP() {
+    document.getElementById("login-message").textContent =
+        "Real OTP verification requires Supabase authentication.";
+}
+
+function registerSeller() {
+    const name = document.getElementById("seller-name").value.trim();
+    const phone = document.getElementById("seller-phone").value.trim();
+    const type = document.getElementById("seller-type").value;
+
+    if (!name || !/^[6-9]\d{9}$/.test(phone)) {
+        document.getElementById("seller-message").textContent =
+            "Please enter your name and a valid mobile number.";
+        return;
+    }
+
+    const seller = {
+        name,
+        phone,
+        type,
+        date: new Date().toISOString()
+    };
+
+    const sellers = JSON.parse(
+        localStorage.getItem("rawloop-sellers") || "[]"
+    );
+
+    sellers.push(seller);
+
+    localStorage.setItem("rawloop-sellers", JSON.stringify(sellers));
+
+    document.getElementById("seller-message").textContent =
+        "Registration saved in this browser!";
+
+}
+
+function enquire(productName) {
+    alert(
+        "You selected " + productName +
+        ". Seller contact and enquiry services will be connected next."
+    );
+}
+
+renderProducts();
